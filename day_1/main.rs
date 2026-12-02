@@ -3,7 +3,6 @@ use std::collections::BinaryHeap;
 use std::collections::HashMap;
 use std::fs;
 use std::io::{BufRead, BufReader};
-use std::print;
 
 fn reader(path: &str) -> std::io::Result<HashMap<i32, i32>> {
     let file = fs::File::open(path)?;
