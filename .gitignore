@@ -1,5 +1,5 @@
 build/
 *.out
-*input.txt
+*.txt
 .vscode/
 target/
