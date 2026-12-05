@@ -8,6 +8,16 @@ fn reader(path: &str) -> Result<Vec<String>, std::io::Error> {
     reader.lines().collect()
 }
 
+fn reader2(path: &str) -> Result<String, std::io::Error> {
+    let file = File::open(path)?;
+    let reader = BufReader::new(file);
+    let mut out = String::new();
+    for line in reader.lines() {
+        out.push_str(&line.unwrap());
+    }
+    Ok(out)
+}
+
 fn all_same_char(s: &str) -> bool {
     s.chars()
         .next()
@@ -65,6 +75,19 @@ fn main() -> Result<(), std::io::Error> {
         let vec = reader("day_4/my_input.txt")?;
         let solution1 = solution_1(&vec);
         println!("{}", solution1);
+    }
+
+    //part2
+    {
+        let str = reader2("day_4/default2.txt")?;
+        let solution2 = count_min_instructions(&str);
+        println!("{}", solution2);
+    }
+
+    {
+        let str = reader2("day_4/my_input.txt")?;
+        let solution2 = count_min_instructions(&str);
+        println!("{}", solution2);
     }
     Ok(())
 }
