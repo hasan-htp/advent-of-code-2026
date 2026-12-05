@@ -15,5 +15,9 @@ path = "day_2/main.rs"
 name = "day3"
 path = "day_3/main.rs"
 
+[[bin]]
+name = "day4"
+path = "day_4/main.rs"
+
 [dependencies]
 lazy_static = "1.5"
