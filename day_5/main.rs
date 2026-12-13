@@ -1,3 +1,4 @@
+use std::collections::HashSet;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 
@@ -64,8 +65,6 @@ fn press(value: u32, button: &str) -> u32 {
 }
 
 fn solution_1(vec: &Vec<String>) -> u32 {
-    use std::collections::HashSet;
-
     let mut scaned: HashSet<u32> = HashSet::new();
     scaned.insert(0);
 
@@ -84,6 +83,29 @@ fn solution_1(vec: &Vec<String>) -> u32 {
     }
 
     scaned.iter().map(|&v| v).sum()
+}
+
+fn solution_2(vec: &Vec<String>) -> u64 {
+    let mut scaned: HashSet<u32> = HashSet::new();
+    scaned.insert(0);
+
+    let mut to_visit: Vec<u32> = vec![0];
+
+    while let Some(val) = to_visit.pop() {
+        for btn in vec {
+            let new_val = press(val, btn);
+
+            if new_val > 9999 {
+                continue;
+            }
+
+            if scaned.insert(new_val) {
+                to_visit.push(new_val);
+            }
+        }
+    }
+
+    scaned.iter().map(|&v| v as u64).sum()
 }
 
 fn main() -> Result<(), std::io::Error> {
@@ -109,12 +131,16 @@ fn main() -> Result<(), std::io::Error> {
         let vec = reader("day_5/default.txt")?;
         let solution1 = solution_1(&vec);
         println!("{}", solution1);
+        let solution2 = solution_2(&vec);
+        println!("{}", solution2);
     }
 
     {
         let vec = reader("day_5/my.txt")?;
         let solution1 = solution_1(&vec);
         println!("{}", solution1);
+        let solution2 = solution_2(&vec);
+        println!("{}", solution2);
     }
 
     Ok(())
